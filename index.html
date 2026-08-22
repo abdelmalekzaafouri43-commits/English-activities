@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>English Fun Activities Premium – Mr. Zaafouri Abdelmalek</title>
+  <style>
+    :root {
+      --primary: #2A3B8F;
+      --primary-light: #4F6EF7;
+      --primary-soft: #EEF1FA;
+      --accent: #FF9F45;
+      --accent-light: #FFB067;
+      --accent-soft: #FFF7E6;
+      --success: #10B981;
+      --success-soft: #E6F4F0;
+      --danger: #EF4444;
+      --danger-soft: #FEE2E2;
+      --bg: #F4F7FC;
+      --card-bg: #FFFFFF;
+      --text: #1E293B;
+      --text-light: #64748B;
+      --shadow-sm: 0 4px 12px rgba(0,0,0,0.05);
+      --shadow-md: 0 8px 24px rgba(0,0,0,0.08);
+      --shadow-lg: 0 16px 40px rgba(0,0,0,0.12);
+      --radius: 16px;
+      --radius-sm: 12px;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', 'Arial Rounded', Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      padding: 20px;
+      min-height: 100vh;
+    }
+
+    .app-container {
+      max-width: 1100px;
+      width: 100%;
+      background: var(--card-bg);
+      border-radius: 24px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, var(--primary-light), var(--primary));
+      color: white;
+      padding: 28px 30px;
+      text-align: center;
+      position: relative;
+    }
+    .header h1 {
+      font-size: 32px;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+    .header .subtitle {
+      font-size: 16px;
+      opacity: 0.95;
+    }
+    .header .brand {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      background: rgba(255,255,255,0.15);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    /* Slogan */
+    .slogan {
+      text-align: center;
+      padding: 15px;
+      font-size: 20px;
+      font-weight: bold;
+      color: var(--primary);
+      background: var(--primary-soft);
+      border-bottom: 1px solid #E2E8F0;
+    }
+
+    /* Navigation */
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 16px 24px;
+      background: rgba(255,255,255,0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #E2E8F0;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav-btn {
+      background: white;
+      border: 2px solid #E2E8F0;
+      color: var(--text-light);
+      padding: 10px 18px;
+      border-radius: 30px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      font-size: 15px;
+      box-shadow: var(--shadow-sm);
+    }
+    .nav-btn:hover {
+      border-color: var(--primary-light);
+      color: var(--primary);
+      transform: translateY(-1px);
+    }
+    .nav-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: white;
+      box-shadow: 0 4px 12px rgba(42,59,143,0.3);
+    }
+
+    /* Main content */
+    .content {
+      padding: 24px 30px;
+      flex: 1;
+    }
+    .theme-screen {
+      display: none;
+    }
+    .theme-screen.active {
+      display: block;
+      animation: fadeIn 0.4s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Section headers */
+    .section-title {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+    .section-subtitle {
+      font-size: 16px;
+      color: var(--text-light);
+      margin-bottom: 20px;
+    }
+
+    /* Cards */
+    .card {
+      background: white;
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid #F1F5F9;
+      transition: var(--transition);
+    }
+    .card:hover {
+      box-shadow: var(--shadow-md);
+    }
+    .card-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+    .card-subtitle {
+      font-size: 14px;
+      color: var(--text-light);
+      margin-bottom: 15px;
+    }
+
+    /* Premium buttons */
+    .btn-premium {
+      background: linear-gradient(135deg, var(--primary-light), var(--primary));
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(42,59,143,0.3);
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-premium:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(42,59,143,0.4);
+    }
+    .btn-premium:active {
+      transform: scale(0.97);
+    }
+    .btn-accent {
+      background: linear-gradient(135deg, var(--accent-light), var(--accent));
+      color: white;
+      box-shadow: 0 4px 12px rgba(255,159,69,0.3);
+    }
+    .btn-accent:hover {
+      box-shadow: 0 6px 16px rgba(255,159,69,0.4);
+    }
+    .btn-outline {
+      background: white;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .btn-outline:hover {
+      background: var(--primary-soft);
+    }
+
+    /* Coloring activity */
+    .palette {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 15px;
+      flex-wrap: wrap;
+    }
+    .palette-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 3px solid #E2E8F0;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .palette-btn.active {
+      border-color: var(--primary);
+      transform: scale(1.1);
+    }
+    .coloring-area {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    .shape {
+      width: 90px;
+      height: 90px;
+      background: white;
+      border: 3px solid var(--primary);
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition);
+      font-size: 36px;
+    }
+    .shape:hover {
+      transform: scale(1.05);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Matching activity */
+    .matching-area {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .matching-col {
+      flex: 1;
+      min-width: 120px;
+    }
+    .match-item {
+      background: white;
+      border: 2px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 12px;
+      margin: 8px 0;
+      text-align: center;
+      cursor: pointer;
+      user-select: none;
+      transition: var(--transition);
+      font-weight: 600;
+      font-size: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .match-item:hover {
+      border-color: var(--primary-light);
+    }
+    .match-item.selected {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(42,59,143,0.1);
+    }
+    .match-item.correct {
+      background: var(--success-soft);
+      border-color: var(--success);
+      pointer-events: none;
+    }
+    .match-item.incorrect {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+    }
+
+    /* Reordering activity */
+    .reorder-area {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+    .reorder-item {
+      background: white;
+      border: 2px solid var(--primary-light);
+      border-radius: 12px;
+      padding: 12px;
+      cursor: pointer;
+      font-size: 22px;
+      text-align: center;
+      min-width: 80px;
+      transition: var(--transition);
+      box-shadow: var(--shadow-sm);
+    }
+    .reorder-item.correct {
+      background: var(--success-soft);
+      border-color: var(--success);
+      pointer-events: none;
+    }
+    .reorder-item.wrong {
+      animation: shake 0.3s;
+    }
+    @keyframes shake {
+      0%,100%{transform:translateX(0)}
+      25%{transform:translateX(-6px)}
+      75%{transform:translateX(6px)}
+    }
+
+    /* Song & Story boxes */
+    .song-box, .story-box {
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .song-box {
+      background: #E8F0FE;
+      border-left: 6px solid var(--primary-light);
+    }
+    .story-box {
+      background: var(--accent-soft);
+      border-left: 6px solid var(--accent);
+    }
+    .song-box h3, .story-box h3 {
+      font-size: 20px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .song-box .tune {
+      font-style: italic;
+      font-size: 14px;
+      color: var(--text-light);
+      margin-bottom: 10px;
+    }
+    .song-box .lyrics, .story-box .story-text {
+      font-size: 17px;
+      line-height: 1.8;
+      white-space: pre-line;
+    }
+
+    /* Listen button */
+    .listen-btn {
+      background: white;
+      border: 2px solid var(--success);
+      color: var(--success);
+      border-radius: 30px;
+      padding: 8px 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .listen-btn:hover {
+      background: var(--success-soft);
+    }
+
+    /* Print button */
+    .btn-print {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: linear-gradient(135deg, var(--accent-light), var(--accent));
+      color: white;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 40px;
+      font-weight: 800;
+      font-size: 16px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(255,159,69,0.4);
+      transition: var(--transition);
+      z-index: 100;
+    }
+    .btn-print:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(255,159,69,0.5);
+    }
+
+    /* Modal video player */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.7);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-overlay.show {
+      display: flex;
+    }
+    .modal {
+      background: white;
+      border-radius: var(--radius);
+      padding: 20px;
+      width: 90%;
+      max-width: 560px;
+      box-shadow: var(--shadow-lg);
+    }
+    .modal h3 {
+      margin-bottom: 12px;
+      text-align: center;
+    }
+    .modal iframe {
+      width: 100%;
+      height: 315px;
+      border: none;
+      border-radius: 12px;
+    }
+    .modal .close-modal {
+      display: block;
+      margin: 12px auto 0;
+      background: var(--danger);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      .header { padding: 20px; }
+      .header h1 { font-size: 26px; }
+      .brand { position: static; margin-top: 10px; }
+      .content { padding: 16px; }
+      .nav { padding: 12px; }
+      .nav-btn { font-size: 13px; padding: 8px 12px; }
+    }
+    @media print {
+      .nav, .btn-print, .listen-btn, .palette, .modal-overlay { display: none; }
+      body { background: white; padding: 0; }
+      .app-container { box-shadow: none; border-radius: 0; }
+      .theme-screen { display: block !important; page-break-after: always; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <div class="header">
+      <h1>🎉 English Fun Activities</h1>
+      <div class="subtitle">Prepared by <strong>Mr. Zaafouri Abdelmalek</strong></div>
+      <div class="brand">by Zaafouri Labs</div>
+    </div>
+
+    <!-- Slogan -->
+    <div class="slogan">✨ They learn while playing ✨</div>
+
+    <!-- Navigation -->
+    <div class="nav" id="navButtons">
+      <button class="nav-btn active" data-theme="days">📅 Days & Seasons</button>
+      <button class="nav-btn" data-theme="numbers">🔢 Numbers</button>
+      <button class="nav-btn" data-theme="colors">🎨 Colors</button>
+      <button class="nav-btn" data-theme="family">👨‍👩‍👧‍👦 Family & Body</button>
+      <button class="nav-btn" data-theme="animals">🐾 Animals & Food</button>
+      <button class="nav-btn" data-theme="school">🏫 School & Weather</button>
+      <button class="nav-btn" data-theme="songs">🎵 Songs & Stories</button>
+    </div>
+
+    <!-- Main Content -->
+    <div class="content" id="themeContainer"></div>
+
+    <!-- Print Button -->
+    <button class="btn-print" onclick="window.print()">🖨️ Print Activities</button>
+  </div>
+
+  <!-- Modal for Video -->
+  <div class="modal-overlay" id="videoModal">
+    <div class="modal">
+      <h3 id="videoTitle">Video</h3>
+      <div id="videoContainer"></div>
+      <button class="close-modal" id="closeVideoModal">Close</button>
+    </div>
+  </div>
+
+  <script>
+    // ===== THEMES DATA =====
+    const themes = [
+      {
+        id: 'days',
+        title: '📅 Days, Months & Seasons',
+        subtitle: 'Learn the days and seasons with fun activities!',
+        words: [
+          { emoji: '📘', word: 'Monday' },
+          { emoji: '🎉', word: 'Saturday' },
+          { emoji: '🌞', word: 'Sunday' },
+          { emoji: '⛄', word: 'Winter' },
+          { emoji: '🏖️', word: 'Summer' }
+        ],
+        matching: {
+          title: 'Match the day to the emoji',
+          pairs: [
+            { left: 'Monday', right: '📘' },
+            { left: 'Saturday', right: '🎉' },
+            { left: 'Sunday', right: '🌞' },
+            { left: 'Winter', right: '⛄' },
+            { left: 'Summer', right: '🏖️' }
+          ]
+        },
+        reordering: {
+          title: 'Put the days in order',
+          sequence: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday']
+        },
+        song: {
+          title: 'Days of the Week',
+          tune: 'To the tune of "Oh My Darling"',
+          lyrics: 'Sunday, Monday, Tuesday, Wednesday,\nThursday, Friday, Saturday.\nSeven days in every week,\nLet’s sing them all again!',
+          video: 'https://www.youtube.com/embed/3tx0rvuXIRg'
+        },
+        story: {
+          title: 'A Week with Sami',
+          text: 'On Monday, Sami goes to school.\nOn Tuesday, he plays football.\nOn Wednesday, he reads a book.\nOn Friday, he visits his grandmother.\nOn Sunday, he sleeps late. 😴',
+          video: ''
+        }
+      },
+      {
+        id: 'numbers',
+        title: '🔢 Numbers 1-10',
+        subtitle: 'Count and play with numbers!',
+        words: [
+          { emoji: '1️⃣', word: 'one' },
+          { emoji: '2️⃣', word: 'two' },
+          { emoji: '3️⃣', word: 'three' },
+          { emoji: '4️⃣', word: 'four' },
+          { emoji: '5️⃣', word: 'five' }
+        ],
+        matching: {
+          title: 'Match the number to the word',
+          pairs: [
+            { left: '1', right: 'one' },
+            { left: '2', right: 'two' },
+            { left: '3', right: 'three' },
+            { left: '4', right: 'four' },
+            { left: '5', right: 'five' }
+          ]
+        },
+        reordering: {
+          title: 'Put the numbers in order',
+          sequence: ['1', '2', '3', '4', '5']
+        },
+        song: {
+          title: 'Count with Me',
+          tune: 'To the tune of "Ten Little Indians"',
+          lyrics: 'One, two, three, four, five,\nSix, seven, eight, nine, ten.\nLet’s count again!',
+          video: 'https://www.youtube.com/embed/85M1yxIcHpw'
+        },
+        story: {
+          title: 'Five Little Apples',
+          text: 'There are five apples on the tree.\nOne falls down. 🍎\nNow there are four.\nOne more falls. 🍎\nNow there are three.\nThe bird eats one. 🐦\nNow there are two.\nThe boy picks one. 🧒\nNow there is one.\nThe girl takes it. 👧\nNow there are zero!',
+          video: ''
+        }
+      },
+      {
+        id: 'colors',
+        title: '🎨 Colors',
+        subtitle: 'Discover the world of colors!',
+        coloring: {
+          title: 'Click a shape, then click a color to fill it!',
+          shapes: [
+            { emoji: '❤️', name: 'Heart' },
+            { emoji: '⭐', name: 'Star' },
+            { emoji: '⚪', name: 'Circle' },
+            { emoji: '🔷', name: 'Diamond' }
+          ],
+          colors: ['#ff0000', '#0000ff', '#ffff00', '#008000', '#ffa500', '#800080']
+        },
+        matching: {
+          title: 'Match the color to the word',
+          pairs: [
+            { left: '🔴', right: 'red' },
+            { left: '🔵', right: 'blue' },
+            { left: '🟡', right: 'yellow' },
+            { left: '🟢', right: 'green' },
+            { left: '🟣', right: 'purple' }
+          ]
+        },
+        song: {
+          title: 'The Color Song',
+          tune: 'To the tune of "Row, Row, Row Your Boat"',
+          lyrics: 'Red, red, red is the apple,\nBlue, blue, blue is the sky.\nYellow is the sun,\nGreen is the grass,\nColors make the world so bright!',
+          video: 'https://www.youtube.com/embed/nY5bv8cK6Fw'
+        },
+        story: {
+          title: 'The Rainbow',
+          text: 'After the rain, the sun comes out. ☀️\nA rainbow appears in the sky. 🌈\nIt has red, orange, yellow, green, blue, and purple.\nThe children look up and smile. 😊',
+          video: ''
+        }
+      },
+      {
+        id: 'family',
+        title: '👨‍👩‍👧‍👦 Family & Body',
+        subtitle: 'Meet my family and learn body parts!',
+        matching: {
+          title: 'Match the family member',
+          pairs: [
+            { left: '👨', right: 'father' },
+            { left: '👩', right: 'mother' },
+            { left: '👦', right: 'brother' },
+            { left: '👧', right: 'sister' }
+          ]
+        },
+        reordering: {
+          title: 'Put body parts from head to toe',
+          sequence: ['Head', 'Shoulders', 'Knees', 'Toes']
+        },
+        song: {
+          title: 'My Family',
+          tune: 'To the tune of "Mary Had a Little Lamb"',
+          lyrics: 'I have a father, I have a mother,\nI have a brother too.\nI love my family, yes I do,\nAnd they love me too!',
+          video: 'https://www.youtube.com/embed/4cJ5xO9YX5s'
+        },
+        story: {
+          title: 'My Family',
+          text: 'This is my family.\nMy father is tall.\nMy mother is kind.\nMy brother is funny.\nMy sister is small.\nWe play together every day. ❤️',
+          video: ''
+        }
+      },
+      {
+        id: 'animals',
+        title: '🐾 Animals & Food',
+        subtitle: 'Learn about animals and what they eat!',
+        matching: {
+          title: 'Match the animal to its name',
+          pairs: [
+            { left: '🐶', right: 'dog' },
+            { left: '🐱', right: 'cat' },
+            { left: '🐰', right: 'rabbit' },
+            { left: '🐦', right: 'bird' }
+          ]
+        },
+        reordering: {
+          title: 'Put these animals from smallest to biggest',
+          sequence: ['🐭', '🐱', '🐕', '🐘']
+        },
+        song: {
+          title: 'Old MacDonald Had a Farm',
+          tune: 'Traditional',
+          lyrics: 'Old MacDonald had a farm,\nE-I-E-I-O.\nAnd on that farm he had a cow,\nE-I-E-I-O.\nWith a moo moo here and a moo moo there…',
+          video: 'https://www.youtube.com/embed/_6HzoUcx3eo'
+        },
+        story: {
+          title: 'The Hungry Cat',
+          text: 'Mimi is a cat. 🐱\nShe is hungry.\nShe sees a fish. 🐟\nShe eats the fish.\nNow she is happy. 😊',
+          video: ''
+        }
+      },
+      {
+        id: 'school',
+        title: '🏫 School & Weather',
+        subtitle: 'School objects and weather words!',
+        matching: {
+          title: 'Match school objects',
+          pairs: [
+            { left: '📕', right: 'book' },
+            { left: '✏️', right: 'pencil' },
+            { left: '🎒', right: 'bag' },
+            { left: '📏', right: 'ruler' }
+          ]
+        },
+        reordering: {
+          title: 'Put weather from cold to hot',
+          sequence: ['❄️', '🌧️', '☀️', '🔥']
+        },
+        song: {
+          title: 'The Wheels on the Bus',
+          tune: 'Traditional',
+          lyrics: 'The wheels on the bus go round and round,\nround and round, round and round.\nThe wheels on the bus go round and round,\nall through the town!',
+          video: 'https://www.youtube.com/embed/e_04ZrNroTo'
+        },
+        story: {
+          title: 'A Rainy Day at School',
+          text: 'It is rainy today. 🌧️\nThe children stay in the classroom.\nThey read books. 📕\nThey draw pictures. 🎨\nThey sing songs. 🎵\nThey love school!',
+          video: ''
+        }
+      }
+    ];
+
+    // ===== ADD SONGS & STORIES SCREEN =====
+    const songsStoriesScreen = {
+      id: 'songs',
+      title: '🎵 Songs & Stories',
+      subtitle: 'Listen, sing and watch!',
+      songs: [
+        { title: 'The Wheels on the Bus', icon: '🚌', video: 'https://www.youtube.com/embed/e_04ZrNroTo' },
+        { title: 'ABC Song', icon: '🔤', video: 'https://www.youtube.com/embed/75p-N9YKqNo' },
+        { title: 'This Is the Way', icon: '🧼', video: 'https://www.youtube.com/embed/7D4KVDLxWao' },
+        { title: 'Twinkle Twinkle Little Star', icon: '⭐', video: 'https://www.youtube.com/embed/yCjJyiqpAuU' },
+        { title: 'Five Little Ducks', icon: '🦆', video: 'https://www.youtube.com/embed/pZw9veQ76fo' },
+        { title: 'Old MacDonald Had a Farm', icon: '🐄', video: 'https://www.youtube.com/embed/_6HzoUcx3eo' },
+        { title: 'Head, Shoulders, Knees and Toes', icon: '🙆', video: 'https://www.youtube.com/embed/h4eueDYPTIg' }
+      ],
+      stories: [
+        { title: 'The Tortoise and the Hare', icon: '🐢', video: 'https://www.youtube.com/embed/pjokVI0LJzw' },
+        { title: 'The Lion and the Mouse', icon: '🦁', video: 'https://www.youtube.com/embed/GxcGVCEEdcU' },
+        { title: 'The Ant and the Grasshopper', icon: '🐜', video: 'https://www.youtube.com/embed/5Y6728ZPGuI' },
+        { title: 'Goldilocks and the Three Bears', icon: '🐻', video: 'https://www.youtube.com/embed/0oUP2PFeOI8' },
+        { title: 'Little Red Riding Hood', icon: '👧', video: 'https://www.youtube.com/embed/LDMnE8cNp9w' }
+      ]
+    };
+
+    // ===== RENDER THEMES =====
+    const container = document.getElementById('themeContainer');
+
+    function renderTheme(theme) {
+      const screen = document.createElement('div');
+      screen.className = 'theme-screen';
+      screen.id = 'theme-' + theme.id;
+      screen.innerHTML = `<div class="section-title">${theme.title}</div><div class="section-subtitle">${theme.subtitle}</div>`;
+
+      // Words
+      if (theme.words) {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `<div class="card-title">🔊 Listen to Words</div>`;
+        const wordList = document.createElement('div');
+        wordList.style.cssText = 'display:flex; flex-wrap:wrap; gap:10px;';
+        theme.words.forEach(w => {
+          const btn = document.createElement('button');
+          btn.className = 'btn-outline';
+          btn.innerHTML = `${w.emoji} ${w.word}`;
+          btn.onclick = () => speakText(w.word);
+          wordList.appendChild(btn);
+        });
+        card.appendChild(wordList);
+        screen.appendChild(card);
+      }
+
+      // Coloring
+      if (theme.coloring) {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `<div class="card-title">🖍️ ${theme.coloring.title}</div>`;
+        const palette = document.createElement('div');
+        palette.className = 'palette';
+        theme.coloring.colors.forEach((c, i) => {
+          const b = document.createElement('button');
+          b.className = 'palette-btn' + (i === 0 ? ' active' : '');
+          b.style.background = c;
+          b.dataset.color = c;
+          palette.appendChild(b);
+        });
+        card.appendChild(palette);
+        const area = document.createElement('div');
+        area.className = 'coloring-area';
+        theme.coloring.shapes.forEach(s => {
+          const shape = document.createElement('div');
+          shape.className = 'shape';
+          shape.textContent = s.emoji;
+          shape.dataset.shape = s.emoji;
+          area.appendChild(shape);
+        });
+        card.appendChild(area);
+        screen.appendChild(card);
+
+        // Coloring logic
+        let currentColor = theme.coloring.colors[0];
+        palette.querySelectorAll('.palette-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            palette.querySelectorAll('.palette-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentColor = btn.dataset.color;
+          });
+        });
+        area.querySelectorAll('.shape').forEach(shape => {
+          shape.addEventListener('click', () => {
+            shape.style.backgroundColor = currentColor;
+            speakText(shape.dataset.shape);
+          });
+        });
+      }
+
+      // Matching
+      if (theme.matching) {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `<div class="card-title">🔗 ${theme.matching.title}</div><div class="card-subtitle">Click one left, then one right.</div>`;
+        const area = document.createElement('div');
+        area.className = 'matching-area';
+        area.id = 'match-' + theme.id;
+        const leftCol = document.createElement('div');
+        leftCol.className = 'matching-col left';
+        const rightCol = document.createElement('div');
+        rightCol.className = 'matching-col right';
+        area.appendChild(leftCol); area.appendChild(rightCol);
+        card.appendChild(area);
+        screen.appendChild(card);
+
+        const pairs = theme.matching.pairs;
+        let selectedLeft = null;
+        pairs.forEach(pair => {
+          const leftEl = document.createElement('div');
+          leftEl.className = 'match-item';
+          leftEl.textContent = pair.left;
+          leftCol.appendChild(leftEl);
+          const rightEl = document.createElement('div');
+          rightEl.className = 'match-item';
+          rightEl.textContent = pair.right;
+          rightCol.appendChild(rightEl);
+
+          leftEl.addEventListener('click', () => {
+            if (leftEl.classList.contains('correct')) return;
+            leftCol.querySelectorAll('.match-item').forEach(l => l.classList.remove('selected'));
+            leftEl.classList.add('selected');
+            selectedLeft = leftEl;
+          });
+          rightEl.addEventListener('click', () => {
+            if (rightEl.classList.contains('correct') || !selectedLeft) return;
+            const leftText = selectedLeft.textContent;
+            const rightText = rightEl.textContent;
+            const p = pairs.find(p => p.left === leftText);
+            if (p && p.right === rightText) {
+              selectedLeft.classList.add('correct');
+              rightEl.classList.add('correct');
+              selectedLeft = null;
+              speakText('Great job!');
+            } else {
+              rightEl.classList.add('incorrect');
+              setTimeout(() => rightEl.classList.remove('incorrect'), 500);
+            }
+          });
+        });
+      }
+
+      // Reordering
+      if (theme.reordering) {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `<div class="card-title">🔃 ${theme.reordering.title}</div><div class="card-subtitle">Click items in order.</div>`;
+        const area = document.createElement('div');
+        area.className = 'reorder-area';
+        area.id = 'reorder-' + theme.id;
+        card.appendChild(area);
+        const btnCheck = document.createElement('button');
+        btnCheck.className = 'btn-premium';
+        btnCheck.textContent = 'Check Order';
+        card.appendChild(btnCheck);
+        screen.appendChild(card);
+
+        const seq = theme.reordering.sequence;
+        const correctOrder = [...seq];
+        const shuffled = [...seq].sort(() => Math.random() - 0.5);
+        let currentIndex = 0;
+        shuffled.forEach(item => {
+          const el = document.createElement('div');
+          el.className = 'reorder-item';
+          el.textContent = item;
+          el.addEventListener('click', () => {
+            if (item === correctOrder[currentIndex]) {
+              el.classList.add('correct');
+              currentIndex++;
+              if (currentIndex === correctOrder.length) {
+                speakText('Perfect!');
+              }
+            } else {
+              el.classList.add('wrong');
+              setTimeout(() => el.classList.remove('wrong'), 300);
+            }
+          });
+          area.appendChild(el);
+        });
+        btnCheck.addEventListener('click', () => {
+          if (currentIndex === correctOrder.length) {
+            speakText('Perfect!');
+            alert('✅ Perfect!');
+          } else {
+            alert('❌ Not yet!');
+          }
+        });
+      }
+
+      // Song box
+      if (theme.song) {
+        const box = document.createElement('div');
+        box.className = 'song-box';
+        box.innerHTML = `<h3>🎵 ${theme.song.title} <button class="listen-btn" onclick="speakText('${theme.song.lyrics.replace(/\n/g, ' ')}')">🔊 Listen</button></h3>`;
+        if (theme.song.video) {
+          const videoBtn = document.createElement('button');
+          videoBtn.className = 'btn-premium btn-accent';
+          videoBtn.textContent = '▶ Play Video';
+          videoBtn.onclick = () => openVideoModal(theme.song.title, theme.song.video);
+          box.appendChild(videoBtn);
+        }
+        box.innerHTML += `<div class="tune">${theme.song.tune}</div><div class="lyrics">${theme.song.lyrics}</div>`;
+        screen.appendChild(box);
+      }
+
+      // Story box
+      if (theme.story) {
+        const box = document.createElement('div');
+        box.className = 'story-box';
+        box.innerHTML = `<h3>📖 ${theme.story.title} <button class="listen-btn" onclick="speakText('${theme.story.text.replace(/\n/g, ' ')}')">🔊 Listen</button></h3>`;
+        if (theme.story.video) {
+          const videoBtn = document.createElement('button');
+          videoBtn.className = 'btn-premium btn-accent';
+          videoBtn.textContent = '▶ Watch Video';
+          videoBtn.onclick = () => openVideoModal(theme.story.title, theme.story.video);
+          box.appendChild(videoBtn);
+        }
+        box.innerHTML += `<div class="story-text">${theme.story.text}</div>`;
+        screen.appendChild(box);
+      }
+
+      container.appendChild(screen);
+    }
+
+    // Render all regular themes
+    themes.forEach(renderTheme);
+
+    // Render Songs & Stories special screen
+    function renderSongsStoriesScreen() {
+      const screen = document.createElement('div');
+      screen.className = 'theme-screen';
+      screen.id = 'theme-songs';
+      screen.innerHTML = `<div class="section-title">${songsStoriesScreen.title}</div><div class="section-subtitle">${songsStoriesScreen.subtitle}</div>`;
+
+      // Songs
+      const songsCard = document.createElement('div');
+      songsCard.className = 'card';
+      songsCard.innerHTML = `<div class="card-title">🎵 Songs</div>`;
+      const songsList = document.createElement('div');
+      songsStoriesScreen.songs.forEach(song => {
+        const row = document.createElement('div');
+        row.className = 'song-box';
+        row.style.display = 'flex';
+        row.style.alignItems = 'center';
+        row.style.justifyContent = 'space-between';
+        row.style.marginBottom = '10px';
+        row.innerHTML = `<div style="display:flex;align-items:center;gap:10px;"><span style="font-size:28px;">${song.icon}</span><strong>${song.title}</strong></div>`;
+        const playBtn = document.createElement('button');
+        playBtn.className = 'btn-premium';
+        playBtn.textContent = '▶ Play';
+        playBtn.onclick = () => openVideoModal(song.title, song.video);
+        row.appendChild(playBtn);
+        songsList.appendChild(row);
+      });
+      songsCard.appendChild(songsList);
+      screen.appendChild(songsCard);
+
+      // Stories
+      const storiesCard = document.createElement('div');
+      storiesCard.className = 'card';
+      storiesCard.innerHTML = `<div class="card-title">📖 Stories</div>`;
+      const storiesList = document.createElement('div');
+      songsStoriesScreen.stories.forEach(story => {
+        const row = document.createElement('div');
+        row.className = 'story-box';
+        row.style.display = 'flex';
+        row.style.alignItems = 'center';
+        row.style.justifyContent = 'space-between';
+        row.style.marginBottom = '10px';
+        row.innerHTML = `<div style="display:flex;align-items:center;gap:10px;"><span style="font-size:28px;">${story.icon}</span><strong>${story.title}</strong></div>`;
+        const watchBtn = document.createElement('button');
+        watchBtn.className = 'btn-premium btn-accent';
+        watchBtn.textContent = '▶ Watch';
+        watchBtn.onclick = () => openVideoModal(story.title, story.video);
+        row.appendChild(watchBtn);
+        storiesList.appendChild(row);
+      });
+      storiesCard.appendChild(storiesList);
+      screen.appendChild(storiesCard);
+
+      container.appendChild(screen);
+    }
+    renderSongsStoriesScreen();
+
+    // ===== TEXT TO SPEECH =====
+    function speakText(text) {
+      if ('speechSynthesis' in window) {
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'en-US';
+        utterance.rate = 0.9;
+        speechSynthesis.speak(utterance);
+      } else {
+        alert('Speech synthesis not supported.');
+      }
+    }
+
+    // ===== VIDEO MODAL =====
+    const modal = document.getElementById('videoModal');
+    const modalTitle = document.getElementById('videoTitle');
+    const videoContainer = document.getElementById('videoContainer');
+    const closeModal = document.getElementById('closeVideoModal');
+
+    function openVideoModal(title, videoUrl) {
+      modalTitle.textContent = title;
+      videoContainer.innerHTML = `<iframe src="${videoUrl}" allowfullscreen></iframe>`;
+      modal.classList.add('show');
+    }
+
+    closeModal.addEventListener('click', () => {
+      modal.classList.remove('show');
+      videoContainer.innerHTML = '';
+    });
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        modal.classList.remove('show');
+        videoContainer.innerHTML = '';
+      }
+    });
+
+    // ===== NAVIGATION =====
+    const navButtons = document.querySelectorAll('.nav-btn');
+    navButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        navButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.querySelectorAll('.theme-screen').forEach(s => s.classList.remove('active'));
+        document.getElementById('theme-' + btn.dataset.theme).classList.add('active');
+      });
+    });
+
+    // Activate first theme (days) by default
+    document.getElementById('theme-days').classList.add('active');
+  </script>
+</body>
+</html>
